@@ -59,6 +59,7 @@ p{margin:0;max-width:65ch}
 .facts li{padding-left:22px;position:relative}
 .facts li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--ember)}
 .plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.plain ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .addr{font-weight:600;user-select:all;white-space:nowrap}
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
@@ -85,7 +86,7 @@ td:first-child{font-weight:600;white-space:nowrap}
   <section class="intro">
     <h1>Your journal stays yours</h1>
     <p class="lede">Campfire Log has no accounts and no database of its own. Your playtime and notes live on your iPhone or iPad and in your own iCloud. This page explains the few things that do leave your device, where they go and why.</p>
-    <p class="meta">Last updated 27 November 2026 · applies to the Campfire Log app and campfirelog.eu</p>
+    <p class="meta">Last updated 7 December 2026 · applies to the Campfire Log app and campfirelog.eu</p>
   </section>
 
   <section class="short" aria-labelledby="short">
@@ -95,7 +96,7 @@ td:first-child{font-weight:600;white-space:nowrap}
       <li><strong>Game accounts you connect</strong> are used only to read your playtime from Steam, PlayStation and, later, Nintendo and Xbox. Sign-ins stay in your device's Keychain.</li>
       <li><strong>A small helper service</strong> looks up game info and Steam playtime for you. It passes requests along and keeps nothing.</li>
       <li><strong>Banner ads</strong> from Google appear on two screens. They're non-personalised, and a one-time purchase removes them.</li>
-      <li><strong>No tracking, no analytics, no account.</strong> Delete my data in Settings wipes everything.</li>
+      <li><strong>No tracking, no analytics, no account.</strong> Your data is yours to delete; <a href="#rights">here's how</a>.</li>
     </ul>
   </section>
 
@@ -115,7 +116,7 @@ td:first-child{font-weight:600;white-space:nowrap}
       <table>
         <thead><tr><th scope="col">Platform</th><th scope="col">What you give</th><th scope="col">What the app reads</th></tr></thead>
         <tbody>
-          <tr><td>Steam</td><td>Your SteamID, which is public. No password.</td><td>Your games and total playtime, through the helper service below.</td></tr>
+          <tr><td>Steam</td><td>You sign in on Steam's own page. The app keeps only your SteamID and profile name, which are public. No password or secret.</td><td>Your games and total playtime, through the helper service below.</td></tr>
           <tr><td>PlayStation</td><td>You sign in on Sony's own page. The app keeps the sign-in token in your device's Keychain.</td><td>Your games, total playtime and when you last played, straight from Sony.</td></tr>
           <tr><td>Nintendo Switch <span class="soon">later</span></td><td>You sign in to your Nintendo Account. Requires Parental Controls on the Switch.</td><td>Daily playtime per game, straight from Nintendo.</td></tr>
           <tr><td>Xbox <span class="soon">later</span></td><td>You sign in with your Microsoft account.</td><td>Your games and when you last played, straight from Microsoft.</td></tr>
@@ -125,7 +126,7 @@ td:first-child{font-weight:600;white-space:nowrap}
     <p>The app only reads. It never posts, buys, messages or changes anything on your game accounts. Sign-in tokens are sent only to the platform they belong to. Disconnecting an account in the app deletes its token from your device.</p>
 
     <h3>The helper service</h3>
-    <p>Covers, genres, time-to-beat and other game details come from IGDB, a game database run by Twitch. To keep secret keys out of the app, these lookups and Steam playtime requests pass through a small helper service that I run on Cloudflare. The helper receives what's needed to answer the request: the search words or game id, your SteamID for Steam playtime, and your IP address because that's how the internet works. It forwards the request to IGDB or Steam, returns the answer and stores nothing. Cloudflare runs the helper on my behalf and may keep short-lived technical logs for security.</p>
+    <p>Covers, genres, time-to-beat and other game details come from IGDB, a game database run by Twitch. To keep secret keys out of the app, these lookups and all Steam requests pass through a small helper service that I run on Cloudflare. It checks your Steam sign-in with Steam and fetches your Steam profile name, games, playtime and achievements. The helper receives what's needed to answer the request: the search words or game id, your SteamID for Steam requests, and your IP address because that's how the internet works. It forwards the request to IGDB or Steam, returns the answer and stores nothing. Cloudflare runs the helper on my behalf and may keep short-lived technical logs for security.</p>
 
     <h3>Ads</h3>
     <p>Banner ads from Google AdMob appear on the History and Library screens only. Ads are non-personalised, so they're not based on your interests or on other apps you use, and the app never asks to track you. To show an ad, Google still receives technical data such as your IP address, device type, operating system and an advertising-related identifier, and uses it to deliver ads, limit how often you see the same one, and prevent fraud. If you're in the EU, the UK or Switzerland, Google's consent form asks for your choice before the first ad. You can change that choice any time in the app under Accounts &gt; Privacy choices. Read <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from apps that use its services</a>.</p>
@@ -162,7 +163,13 @@ td:first-child{font-weight:600;white-space:nowrap}
   <section aria-labelledby="rights">
     <h2 id="rights">Your choices and rights</h2>
     <ul class="plain">
-      <li><strong>Delete everything:</strong> Settings &gt; Delete my data removes your journal from this device and your iCloud, and signs out of every game account. Deleting the app removes the local copy too.</li>
+      <li><strong>Delete everything:</strong> I hold none of your journal, so deleting it is in your hands. There are three places to clear:
+        <ul>
+          <li><strong>On your device:</strong> deleting the app removes the journal stored there.</li>
+          <li><strong>In your iCloud:</strong> the synced copy stays after you delete the app. Remove it in Settings &gt; [your name] &gt; iCloud &gt; Manage Storage &gt; Campfire Log.</li>
+          <li><strong>Game sign-ins:</strong> tap Disconnect in the Accounts tab before deleting the app. That removes the PlayStation sign-in from your Keychain, which iOS can keep even after an app is deleted. For Steam the app keeps no secret at all, only your public SteamID and profile name.</li>
+        </ul>
+      </li>
       <li><strong>Disconnect an account</strong> at any time in the Accounts tab.</li>
       <li><strong>Under the GDPR</strong> you can ask to see, correct or delete personal data I hold, object to its use, or withdraw consent. Email <span class="addr">hello@campfirelog.eu</span> and I'll reply within 30 days.</li>
       <li><strong>Complaints:</strong> you can contact the Dutch data protection authority, the <a href="https://autoriteitpersoonsgegevens.nl/en" rel="noopener">Autoriteit Persoonsgegevens</a>, or the authority where you live.</li>
