@@ -145,6 +145,9 @@ legend{font-size:.9rem;color:var(--smoke);padding:0;margin-bottom:10px}
 .iphone .b-power{right:-2px;top:27%;height:12%;border-radius:0 2px 2px 0}
 .iphone .b-cam{right:-2px;top:52%;height:7%;border-radius:0 2px 2px 0;background:#2b2c31}
 .iphone .screen{height:100%;border-radius:43px;padding:0 14px 0;align-content:start}
+.iphone .screen.shot{display:block;padding:0;background:#0F1115}
+.iphone .screen.shot::before{display:none}
+.iphone .screen.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .statusbar{display:flex;justify-content:space-between;align-items:center;height:46px;padding:4px 22px 0 26px;font:600 14px/1 var(--ui);color:#F2EDE5}
 .statusbar svg{height:11px;width:auto;fill:#F2EDE5}
 .statusbar .icons{display:flex;gap:5px;align-items:center}
@@ -297,8 +300,8 @@ legend{font-size:.9rem;color:var(--smoke);padding:0;margin-bottom:10px}
 .count-line{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:14px;background:#23262D;font-size:12px}
 .count-line b{font:800 14px var(--round)}
 /* two phones side by side, smaller */
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:40px;justify-items:center}
-.duo figure{margin:0;display:grid;gap:18px;justify-items:center;max-width:300px}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px;justify-items:center}
+.duo figure{margin:0;display:grid;gap:18px;justify-items:center;align-content:start;max-width:300px}
 .duo figcaption{text-align:center;display:grid;gap:4px}
 .duo figcaption b{font:800 1.05rem var(--round)}
 .duo figcaption span{color:var(--smoke);font-size:.95rem}
@@ -420,41 +423,10 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:.85rem;colo
         </form>
       </div>
 
-      <div class="phone-stage" role="img" aria-label="The Journal in the evening: a 12-day streak, Hades II for 2 hours 30 minutes and Astro Bot for 40 minutes, each with a note and the trophies earned tonight">
+      <div class="phone-stage" role="img" aria-label="The Journal: Tuesday to tonight, with Grand Theft Auto VI, Hollow Knight: Silksong, Hades II, Astro Bot and Balatro, each with how long was played and a short note">
         <div class="iphone">
           <span class="btn b-action"></span><span class="btn b-vup"></span><span class="btn b-vdn"></span><span class="btn b-power"></span><span class="btn b-cam"></span>
-          <div class="screen" aria-hidden="true">
-            <div class="island"></div>
-            <div class="statusbar"><span>9:41</span><span class="icons"><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.3A7 7 0 0 0 8 3.8a7 7 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4Zm0 3.3c-.6 0-1.2.2-1.6.6L8 11l1.6-1.5c-.4-.4-1-.6-1.6-.6Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="#F2EDE5" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2"/><path d="M24 4v4c.8-.3 1.4-1.1 1.4-2S24.8 4.3 24 4Z" opacity=".45"/></svg></span></div>
-            <div class="gbar"><span class="t">Journal</span><span class="g-pill glass"><svg class="flicker"><use href="#i-flame"/></svg>12</span></div>
-            <div class="jday">
-              <div class="rail today"><b>25</b><span class="wd">Tonight</span><span class="tot">3h 10m</span></div>
-              <div class="jgames">
-                <div class="jg">
-                  <div class="bcover"><div class="cover cover-hades"></div><span class="badge">PC</span><div class="track"><i style="width:41%"></i></div></div>
-                  <div>
-                    <span class="jg-name">Hades II</span>
-                    <span class="played">2h 30m played</span>
-                    <span class="jnote">Finally beat the second boss. Saving the new weapon for tomorrow.</span>
-                    <span class="tcard"><span class="ticon"><svg><use href="#i-trophy"/></svg></span><span class="tt"><b>Boss down</b><span>Achievement · Rare</span></span></span>
-                  </div>
-                </div>
-                <div class="jg">
-                  <div class="bcover"><div class="cover cover-astro"></div><span class="badge">PS5</span><div class="track"><i style="width:70%"></i></div></div>
-                  <div>
-                    <span class="jg-name">Astro Bot</span>
-                    <span class="played">40m played</span>
-                    <span class="jnote">Found the last bot in the ice world. One planet left.</span>
-                    <span class="tcard"><span class="ticon"><svg><use href="#i-trophy"/></svg></span><span class="tt"><b>Cold rescue</b><span>Gold · Very rare</span></span><span class="more">+2</span></span>
-                  </div>
-                </div>
-                <span class="g-btn glass"><svg><use href="#i-plus"/></svg>Add a game by hand</span>
-              </div>
-            </div>
-            <div class="fade-bottom"></div>
-            <nav class="gtabbar glass"><span class="gtab on"><svg><use href="#i-flame"/></svg>Journal</span><span class="gtab"><svg><use href="#i-cal"/></svg>History</span><span class="gtab"><svg><use href="#i-books"/></svg>Library</span><span class="gtab"><svg><use href="#i-person"/></svg>Accounts</span></nav>
-            <div class="home-ind" style="z-index:5"></div>
-          </div>
+          <div class="screen shot" aria-hidden="true"><img src="shots/journal.webp" width="600" height="1304" alt="" fetchpriority="high" decoding="async"><div class="island"></div></div>
         </div>
       </div>
       </div>
@@ -476,85 +448,34 @@ footer{border-top:1px solid var(--line);padding-block:28px;font-size:.85rem;colo
 
   <section aria-labelledby="look-h">
     <span class="eyebrow">Look back</span>
-    <h2 id="look-h" style="margin-top:12px">Every day you played, and every trophy along the way</h2>
+    <h2 id="look-h" style="margin-top:12px">Every day you played, and every game along the way</h2>
     <div class="duo">
       <figure>
-        <div class="phone-stage" role="img" aria-label="The History tab: this week's calendar glowing on the days played, then each day with its games, a rest day and today">
+        <div class="phone-stage" role="img" aria-label="The History tab in Week view: a calendar glowing on the days played, then each day with its game and playtime">
         <div class="iphone">
           <span class="btn b-action"></span><span class="btn b-vup"></span><span class="btn b-vdn"></span><span class="btn b-power"></span><span class="btn b-cam"></span>
-          <div class="screen" aria-hidden="true">
-            <div class="island"></div>
-            <div class="statusbar"><span>9:41</span><span class="icons"><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.3A7 7 0 0 0 8 3.8a7 7 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4Zm0 3.3c-.6 0-1.2.2-1.6.6L8 11l1.6-1.5c-.4-.4-1-.6-1.6-.6Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="#F2EDE5" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2"/><path d="M24 4v4c.8-.3 1.4-1.1 1.4-2S24.8 4.3 24 4Z" opacity=".45"/></svg></span></div>
-            <div class="gbar"><span class="t">History</span></div>
-            <div class="seg"><span class="on">Week</span><span>Month</span><span>Year</span></div>
-            <div class="ph"><span class="circ"><svg><use href="#i-chevl"/></svg></span><span class="c"><b>23 Nov to 29 Nov</b><span>4h 55m · 2 of 7 days</span></span><span class="circ off"><svg><use href="#i-chev"/></svg></span></div>
-            <div class="wk"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i><span class="l2">23</span><span>24</span><span class="l3 now">25</span><span class="fut">26</span><span class="fut">27</span><span class="fut">28</span><span class="fut">29</span></div>
-            <div class="lt"><b>This week</b><span class="dg"><span class="on">Days</span><span>Games</span></span></div>
-            <div>
-              <div class="drow"><span class="db"><b>23</b><span>Mon</span></span><span class="mc"><span class="cover cover-hades"></span></span><span class="gx"><b>Hades II</b><span class="played">1h 45m played</span></span><svg class="chev"><use href="#i-chev"/></svg></div>
-              <div class="drow"><span class="db"><b>24</b><span>Tue</span></span><span class="rest"><svg><use href="#i-ext"/></svg>Gathering firewood</span></div>
-              <div class="drow today"><span class="db"><b>25</b><span>Today</span></span><span class="mc"><span class="cover cover-hades"></span><span class="cover cover-astro"></span></span><span class="gx"><b>Hades II, Astro Bot</b><span class="played">3h 10m played</span></span><svg class="chev"><use href="#i-chev"/></svg></div>
-              <div class="drow fut"><span class="db"><b>26</b><span>Thu</span></span></div>
-              <div class="drow fut"><span class="db"><b>27</b><span>Fri</span></span></div>
-            </div>
-            <div class="fade-bottom"></div>
-            <nav class="gtabbar glass"><span class="gtab"><svg><use href="#i-flame"/></svg>Journal</span><span class="gtab on"><svg><use href="#i-cal"/></svg>History</span><span class="gtab"><svg><use href="#i-books"/></svg>Library</span><span class="gtab"><svg><use href="#i-person"/></svg>Accounts</span></nav>
-            <div class="home-ind" style="z-index:5"></div>
-          </div>
+          <div class="screen shot" aria-hidden="true"><img src="shots/history.webp" width="600" height="1304" alt="" loading="lazy" decoding="async"><div class="island"></div></div>
         </div>
         </div>
         <figcaption><b>Your week, month and year</b><span>A calendar that glows on the days you played. Tap a day for its games and notes.</span></figcaption>
       </figure>
       <figure>
-        <div class="phone-stage" role="img" aria-label="Three Astro Bot trophies earned on one evening, each with its rarity and the playtime when it was earned">
+        <div class="phone-stage" role="img" aria-label="A game page for Grand Theft Auto VI: cover art, trailers, 32 hours played, 14 days played and the day you started">
         <div class="iphone">
           <span class="btn b-action"></span><span class="btn b-vup"></span><span class="btn b-vdn"></span><span class="btn b-power"></span><span class="btn b-cam"></span>
-          <div class="screen" aria-hidden="true">
-            <div class="island"></div>
-            <div class="statusbar"><span>9:41</span><span class="icons"><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.3A7 7 0 0 0 8 3.8a7 7 0 0 0-4.8 1.9L4.4 7c1-.9 2.2-1.4 3.6-1.4Zm0 3.3c-.6 0-1.2.2-1.6.6L8 11l1.6-1.5c-.4-.4-1-.6-1.6-.6Z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="#F2EDE5" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="2"/><path d="M24 4v4c.8-.3 1.4-1.1 1.4-2S24.8 4.3 24 4Z" opacity=".45"/></svg></span></div>
-            <div class="gbar"><span class="t">Journal</span><span class="g-pill glass"><svg class="flicker"><use href="#i-flame"/></svg>12</span></div>
-            <div class="jday">
-              <div class="rail today"><b>25</b><span class="wd">Tonight</span><span class="tot">3h 10m</span></div>
-              <div class="jgames">
-                <div class="jg">
-                  <div class="bcover"><div class="cover cover-hades"></div><span class="badge">PC</span><div class="track"><i style="width:41%"></i></div></div>
-                  <div>
-                    <span class="jg-name">Hades II</span>
-                    <span class="played">2h 30m played</span>
-                    <span class="jnote">Finally beat the second boss. Saving the new weapon for tomorrow.</span>
-                    <span class="tcard"><span class="ticon"><svg><use href="#i-trophy"/></svg></span><span class="tt"><b>Boss down</b><span>Achievement · Rare</span></span></span>
-                  </div>
-                </div>
-                <div class="jg">
-                  <div class="bcover"><div class="cover cover-astro"></div><span class="badge">PS5</span><div class="track"><i style="width:70%"></i></div></div>
-                  <div>
-                    <span class="jg-name">Astro Bot</span>
-                    <span class="played">40m played</span>
-                    <span class="jnote">Found the last bot in the ice world. One planet left.</span>
-                    <span class="tcard"><span class="ticon"><svg><use href="#i-trophy"/></svg></span><span class="tt"><b>Cold rescue</b><span>Gold · Very rare</span></span><span class="more">+2</span></span>
-                  </div>
-                </div>
-                <span class="g-btn glass"><svg><use href="#i-plus"/></svg>Add a game by hand</span>
-              </div>
-            </div>
-            <div class="fade-bottom"></div>
-            <nav class="gtabbar glass"><span class="gtab on"><svg><use href="#i-flame"/></svg>Journal</span><span class="gtab"><svg><use href="#i-cal"/></svg>History</span><span class="gtab"><svg><use href="#i-books"/></svg>Library</span><span class="gtab"><svg><use href="#i-person"/></svg>Accounts</span></nav>
-            <div class="sheet-dim"></div>
-            <div class="sheet">
-              <div class="grab"></div>
-              <div class="sh-head"><span class="cover cover-astro"></span><span><b>Astro Bot</b><span>3 trophies on Wed 25 Nov</span></span><span class="sh-x glass"><svg><use href="#i-x"/></svg></span></div>
-              <div class="tlist">
-                <div class="trow"><span class="ticon"><svg><use href="#i-trophy"/></svg></span><span class="tt"><b>Cold rescue</b><span>Gold · Very rare, 9%</span></span><span class="at">at<em>21h 40m</em></span></div>
-                <div class="trow"><span class="ticon"><svg><use href="#i-trophy"/></svg></span><span class="tt"><b>Snowball fight</b><span>Silver · Rare, 31%</span></span><span class="at">at<em>21h 25m</em></span></div>
-                <div class="trow"><span class="ticon"><svg><use href="#i-trophy"/></svg></span><span class="tt"><b>Thin ice</b><span>Bronze · 62%</span></span><span class="at">at<em>21h 05m</em></span></div>
-              </div>
-              <div class="count-line"><span>Astro Bot trophies</span><b>38 of 51</b></div>
-            </div>
-            <div class="home-ind" style="z-index:5"></div>
-          </div>
+          <div class="screen shot" aria-hidden="true"><img src="shots/game.webp" width="600" height="1304" alt="" loading="lazy" decoding="async"><div class="island"></div></div>
         </div>
         </div>
-        <figcaption><b>Trophies, day by day</b><span>See which trophies you earned each evening, how rare they are, and how far into the game you were.</span></figcaption>
+        <figcaption><b>A page for every game</b><span>How long you played, on how many days and since when, next to the cover art and trailers.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="phone-stage" role="img" aria-label="Medals: 5 of 12 earned, with Storyteller almost there at 17 of 25 notes">
+        <div class="iphone">
+          <span class="btn b-action"></span><span class="btn b-vup"></span><span class="btn b-vdn"></span><span class="btn b-power"></span><span class="btn b-cam"></span>
+          <div class="screen shot" aria-hidden="true"><img src="shots/medals.webp" width="600" height="1304" alt="" loading="lazy" decoding="async"><div class="island"></div></div>
+        </div>
+        </div>
+        <figcaption><b>Medals for showing up</b><span>Streaks, notes, finished games and long evenings each earn a log-slice medal.</span></figcaption>
       </figure>
     </div>
   </section>
